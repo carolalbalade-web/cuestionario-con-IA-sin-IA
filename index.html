@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirigiendo al cuestionario</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .box {
+      background: white;
+      padding: 40px 28px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      max-width: 520px;
+      width: 100%;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e5e5e5;
+      border-top: 4px solid #222;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 24px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .small {
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 16px;
+    }
+
+    a {
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Redirigiendo al cuestionario…</h1>
+    <div class="spinner"></div>
+    <p>En unos segundos serás enviada/o automáticamente a una de las versiones del cuestionario.</p>
+    <p class="small">Si la redirección no funciona, pulsa <a id="manual-link" href="#">aquí</a>.</p>
+  </div>
+
+  <script>
+    // Sustituye estas dos URLs por las de tus Google Forms
+    const formA = "https://forms.gle/sbBSoDKRtu25MnR79";
+    const formB = "https://forms.gle/vFCx7DC2WLqBQTJU6";
+
+    // Elige aleatoriamente uno de los dos formularios
+    const selectedForm = Math.random() < 0.5 ? formA : formB;
+
+    // Actualiza el enlace manual por si falla la redirección automática
+    document.getElementById('manual-link').href = selectedForm;
+
+    // Espera breve para que se vea el mensaje y luego redirige
+    setTimeout(() => {
+      window.location.href = selectedForm;
+    }, 1800);
+  </script>
+</body>
+</html>
